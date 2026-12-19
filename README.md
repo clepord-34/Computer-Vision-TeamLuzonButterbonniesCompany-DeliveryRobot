@@ -67,9 +67,9 @@ Self-made: created and gathered using a smartphone camera. One video per marker 
 | Session | Conditions | Marker frames | Background frames | Used for |
 |---|---|---|---|---|
 | S1 | Indoor bulb, wall | 502 | 69 | Training / validation / test |
-| S2 | Very dim light, second background | 441 | 55 | Training / validation / test |
+| S2 | Dim lighting, same wall | 441 | 55 | Training / validation / test |
 | S3 | Warm light, cluttered room with tile floor | 545 | 69 | Training / validation / test |
-| U1 | Natural light, new place | 524 | 65 | Unseen test only |
+| U1 | Natural light, Outdoor bakcground | 524 | 65 | Unseen test only |
 | U2 | Natural light, hard cases (far, steep angle, partly covered, blur) | 436 | 72 | Unseen test only |
 
 U2 also has a `multi` clip with two markers in view (90 frames), which is not part of the numbers below yet.

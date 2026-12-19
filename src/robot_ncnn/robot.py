@@ -17,24 +17,24 @@ import numpy as np
 
 # ---- tune these on the real robot ----
 PORT, BAUD = "/dev/ttyACM0", 115200
-MODEL = "marker_yolo_ncnn_model"      # NCNN folder, or "marker_yolo.pt" to use the PyTorch model
-CONF, IMGSZ = 0.50, 384             # NCNN ignores IMGSZ and uses its export size (384, in metadata.yaml); IMGSZ only applies to a .pt MODEL
-DRIVE, SEARCH = 140, 130    # PWM, 0-255
-STOP_WIDTH = 0.40                     # arrived when marker fills % of frame width
+MODEL = "marker_yolo_ncnn_model"        # NCNN folder, or "marker_yolo.pt" to use the PyTorch model
+CONF, IMGSZ = 0.50, 384                 # NCNN ignores IMGSZ and uses its export size (384, in metadata.yaml); IMGSZ only applies to a .pt MODEL
+DRIVE, SEARCH = 140, 130                # PWM, 0-255
+STOP_WIDTH = 0.40                       # arrived when marker fills % of frame width
 ARRIVE_FRAMES = 3
-CENTER_OK = 0.10                      # |offset| at or below this = truly centred: aligning stops, robot drives straight
-REALIGN_AT = 0.25                     # while driving straight, |offset| above this: stop and align again (gap = no chatter)
-ALIGN = 130                            # PWM for that turn; raise it if the wheels stall
-ALIGN_ON, ALIGN_OFF = 0.20, 1.80      # turn pulse, then stop and check alignment
-TOWARD = -1                           # motor sign that turns the robot TOWARDS the marker (left = TOWARD*side*speed).
-                                      # ALIGN was verified on the robot with this sign; search and steering now share it.
-                                      # If everything turns the wrong way after a wiring change, flip just this one.
-EDGE_LIMIT = 0.92                     # also align if the marker's outer edge gets this close to the frame edge (about to be lost)
-CENTER_WAIT = 2.0                     # pause after alignment before driving forward
-SEARCH_ON, SEARCH_OFF = 0.20, 1.80    # searching pulses: turn this long (s), then stand still and look
-LOST_PAUSE = 3.0                      # target lost while closing in: stand still this long (s) before searching
-LED_HOLD_S = 5                        # --headless only: keep the program (and the LED) alive this long (s) after arriving.
-                                      # The Uno resets when the serial port closes, which turns the LED off.
+CENTER_OK = 0.10                        # |offset| at or below this = truly centred: aligning stops, robot drives straight
+REALIGN_AT = 0.25                       # while driving straight, |offset| above this: stop and align again (gap = no chatter)
+ALIGN = 130                             # PWM for that turn; raise it if the wheels stall
+ALIGN_ON, ALIGN_OFF = 0.20, 1.80        # turn pulse, then stop and check alignment
+TOWARD = -1                             # motor sign that turns the robot TOWARDS the marker (left = TOWARD*side*speed).
+                                        # ALIGN was verified on the robot with this sign; search and steering now share it.
+                                        # If everything turns the wrong way after a wiring change, flip just this one.
+EDGE_LIMIT = 0.92                       # also align if the marker's outer edge gets this close to the frame edge (about to be lost)
+CENTER_WAIT = 2.0                       # pause after alignment before driving forward
+SEARCH_ON, SEARCH_OFF = 0.20, 1.80      # searching pulses: turn this long (s), then stand still and look
+LOST_PAUSE = 3.0                        # target lost while closing in: stand still this long (s) before searching
+LED_HOLD_S = 5                          # --headless only: keep the program (and the LED) alive this long (s) after arriving.
+                                        # The Uno resets when the serial port closes, which turns the LED off.
 
 
 class Brain:

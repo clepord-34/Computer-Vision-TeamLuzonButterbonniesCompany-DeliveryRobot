@@ -60,7 +60,9 @@ Each marker is a printed shape on a white A4 sheet.
 
 ### Dataset
 
-Self-made: created and gathered by Nhel Adam Benosa with a smartphone camera. One video per marker in each session, moving the camera closer and farther, tilting it and shifting the marker. Every session also has a `none` clip (no marker in view, plus a blank white sheet) so the model learns to ignore empty scenes.
+Self-made: created and gathered using a smartphone camera. One video per marker in each session, moving the camera closer and farther, tilting it and shifting the marker. Every session also has a `none` clip (no marker in view, plus a blank white sheet) so the model learns to ignore empty scenes.
+
+## Dataset Gdrive link - https://drive.google.com/file/d/1LM3B-NjV226KsCliWbocxbeUs92Ew2Lz/view?usp=drive_link
 
 | Session | Conditions | Marker frames | Background frames | Used for |
 |---|---|---|---|---|
@@ -128,7 +130,7 @@ Detection metrics are used instead of accuracy because the model returns boxes: 
 | Raspberry Pi 4 (64-bit OS) | Runs the camera, YOLO11n and `robot.py` |
 | Camera | Any camera OpenCV opens as device 0 (USB webcam) |
 | Arduino Uno | Receives motor commands from the Pi over USB serial |
-| L298N motor driver + 4WD chassis with 4 DC motors | Left and right motor pairs wired in parallel |
+| L298N motor driver + 2WD chassis with 2 DC motors | Left and right motor pairs wired in parallel |
 | Motor battery | Separate from the Pi's power. Share the ground with the Uno |
 | LED | Arrival signal on pin 13 (built-in LED, or an external LED + 220 Ω resistor to GND) |
 
@@ -257,17 +259,6 @@ Computer-Vision-DeliveryRobot/
 - Only one set of printed markers on white sheets and one capture phone were used.
 - Occlusion, long distances and motion blur are covered only by the U2 session.
 - The motor settings (`STOP_WIDTH`, speeds, pulse times) depend on the robot and the floor, and must be tuned on the real robot.
-
-## Midterm baseline (MobileNetV2 classifier)
-
-The Midterm system classified the whole frame into one of five markers and had no box. It is kept as a baseline in `midterm/`.
-
-- **Model:** MobileNetV2 pretrained on ImageNet, input 224 × 224, global average pooling, dropout 0.3, dense layer with 5 outputs. Stage 1 trained the head (10 epochs, Adam 1e-3), stage 2 fine-tuned the top 30 layers (8 epochs, Adam 1e-5).
-- **Dataset:** 2,000 frames from one video per marker, split by time segment into 1,383 train, 270 validation and 287 test images, plus a separate unseen set of 1,756 frames in dim light and a different background.
-- **Results:** 100.00% accuracy on the test set and 99.89% on the unseen set (2 of 1,756 frames wrong).
-- **Midterm dataset:** https://drive.google.com/file/d/10oFsQGbYUzdecyuV2D0BHWxjkK85pctn/view?usp=drive_link and https://drive.google.com/file/d/1jzS7lQEj6-gixgbKkZLZPr1G-lUT9AHz/view?usp=drive_link
-
-The dim set was the unseen test for the classifier. For the YOLO detector, those recordings became a training session (S2), so the two models' unseen scores must not be compared directly.
 
 ## References
 

@@ -2,7 +2,7 @@
 
 Group project for **Computer Vision** (BS Computer Science 4B), Group Specialization 4: **Autonomous Delivery Robot**.
 
-A 4WD delivery robot that uses a camera and a **YOLO11 nano** object detector to find its assigned destination marker, drive to it, stop, and light an LED to confirm the delivery.
+A 2WD delivery robot that uses a camera and a **YOLO11 nano** object detector to find its assigned destination marker, drive to it, stop, and light an LED to confirm the delivery.
 
 > The Midterm (SEE → RECOGNIZE) used a MobileNetV2 image classifier. It was replaced by YOLO11n for the Final, because the robot needs the **position** of each marker, not only its name. The Midterm results are kept at the end of this file.
 
